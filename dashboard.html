@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .token-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #93c5fd;
+            word-break: break-all;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.admin   { background: rgba(239,68,68,0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+        .badge.manager { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+        .badge.user    { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+
+        .success-icon {
+            text-align: center;
+            font-size: 40px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(200,200,220,0.7);
+        }
+
+        .info-row span:last-child {
+            color: #e8e8f0;
+            font-weight: 500;
+        }
+
+        .label {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(200,200,220,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #93c5fd;
+            font-size: 12px;
+            padding: 6px 14px;
+            cursor: pointer;
+            width: auto;
+            font-family: "Poppins", Arial, sans-serif;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.12);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .go-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-family: "Poppins", Arial, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .go-btn.admin   { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .go-btn.manager { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .go-btn.user    { background: linear-gradient(90deg, #10b981, #34d399); }
+
+        .go-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="success-icon">🔐</div>
+
+    <h2>Welcome, {{ user.name }}!</h2>
+    <p class="subtitle">You have successfully authenticated</p>
+
+    <div class="divider"></div>
+
+    <div class="info-row">
+        <span>Email</span>
+        <span>{{ user.email }}</span>
+    </div>
+
+    <div class="info-row">
+        <span>Role</span>
+        <span>
+            <span class="badge {{ user.role }}">{{ user.role }}</span>
+        </span>
+    </div>
+
+    <div class="info-row">
+        <span>2FA</span>
+        <span style="color:#34d399;">✓ Enabled</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="label">Your JWT Token</span>
+            <button class="copy-btn" onclick="copyToken()">Copy</button>
+        </div>
+        <div class="token-box" id="tokenBox">{{ token }}</div>
+    </div>
+
+    <div class="divider"></div>
+
+    {% if user.role == 'admin' %}
+        <button class="go-btn admin" onclick="goToPage()">Go to Admin Panel 🛡️</button>
+    {% elif user.role == 'manager' %}
+        <button class="go-btn manager" onclick="goToPage()">Go to Manager Panel 📊</button>
+    {% else %}
+        <button class="go-btn user" onclick="goToPage()">Go to My Profile 👤</button>
+    {% endif %}
+
+</div>
+
+<script>
+    const token = document.getElementById('tokenBox').innerText;
+    const role  = "{{ user.role }}";
+
+    const routes = {
+        admin:   "/admin",
+        manager: "/manager",
+        user:    "/profile"
+    };
+
+    function goToPage() {
+        window.location.href = routes[role] + "?token=" + token;
+    }
+
+    function copyToken() {
+        navigator.clipboard.writeText(token).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = 'Copy', 2000);
+        });
+    }
+</script>
+
+</body>
+</html>

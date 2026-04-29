@@ -1,0 +1,177 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #111827, #0b1220);
+    background-size: 400% 400%;
+    animation: bgMove 10s ease infinite;
+
+    padding: 2rem;
+}
+
+@keyframes bgMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* =========================
+   CONTAINER CARD
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(200, 200, 220, 0.6);
+}
+
+
+/* =========================
+   QR IMAGE WRAPPER
+========================= */
+
+.qr-wrapper {
+    background: white;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-wrapper img {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 6px;
+    margin: 0;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+    color: rgb(200, 200, 220);
+
+    outline: none;
+    transition: 0.3s;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+    background: rgba(255,255,255,0.15);
+}
+
+input::placeholder {
+    color: rgba(200, 200, 220, 0.5);
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    color: white;
+
+    font-weight: bold;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(59,130,246,0.3);
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+    font-size: 14px;
+    color: #60a5fa;
+    text-decoration: none;
+    text-align: center;
+}
+
+a:hover {
+    text-decoration: underline;
+}

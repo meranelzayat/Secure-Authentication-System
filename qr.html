@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan QR Code</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>2FA Setup</h2>
+    <p class="subtitle">Scan the QR code with Google Authenticator</p>
+
+    <div class="qr-wrapper">
+        <img src="data:image/png;base64,{{ img_str }}" alt="QR Code">
+    </div>
+
+    <form method="POST" action="/verify-2fa">
+        <input type="hidden" name="email" value="{{ email }}">
+        <input type="text" name="code" placeholder="Enter 6-digit OTP" maxlength="6" required>
+        <button type="submit">Verify</button>
+    </form>
+</div>
+
+</body>
+</html>
